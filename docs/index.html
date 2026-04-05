@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#ヘブバン1500日ガチャ祭 幸福度チェッカー</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- html2canvas -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <header>
+            <h1>#ヘブバン1500日ガチャ祭<br><span class="accent">幸福度チェッカー</span></h1>
+            <p>100万人規模のシミュレーションから、あなたの本当の「運の良さ」を判定します。</p>
+        </header>
+
+        <section class="card input-section">
+            <div class="input-group">
+                <label for="pulls">あなたのガチャ回数</label>
+                <div class="input-wrapper">
+                    <input type="number" id="pulls" value="140" min="0" max="1000">
+                    <span class="unit">回</span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="ss">当たったSSの体数</label>
+                <div class="input-wrapper">
+                    <input type="number" id="ss" value="8" min="0" max="100">
+                    <span class="unit">体</span>
+                </div>
+            </div>
+
+            <button id="calculate-btn" class="btn-primary" data-html2canvas-ignore="true">運勢を判定する</button>
+        </section>
+
+        <!-- 結果表示用の隠しエリア -->
+        <section id="result-section" class="card result-section hidden">
+            <!-- キャプチャ時のみ表示されるタイトル -->
+            <div class="capture-title-wrapper" style="display: none;">
+                <h2>#ヘブバン1500日ガチャ祭<br><span class="accent">幸福度チェッカー</span></h2>
+            </div>
+            
+            <h2 class="result-title" data-html2canvas-ignore="true">判定結果</h2>
+            
+            <div class="main-verdict">
+                <p>あなたは100万人中...</p>
+                <h3 id="verdict-text" class="verdict-highlight">計算中...</h3>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h4>ガチャ回数 <span style="font-size: 0.85rem; font-weight: normal;">(平均: <span id="avg-pulls">--</span>回)</span></h4>
+                    <p id="pulls-percentile" class="stat-value">--</p>
+                    <p class="stat-sub" id="pulls-odds">-</p>
+                </div>
+                <div class="stat-box">
+                    <h4>SS出現数 <span style="font-size: 0.85rem; font-weight: normal;">(平均: <span id="avg-ss">--</span>体)</span></h4>
+                    <p id="ss-percentile" class="stat-value">--</p>
+                    <p class="stat-sub" id="ss-odds">-</p>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <canvas id="pulls-chart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="ss-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="result-actions" data-html2canvas-ignore="true">
+                <button id="save-png-btn" class="btn-secondary">🖼️ 1枚のPNGで保存</button>
+            </div>
+        </section>
+        
+        <footer>
+            <p>このツールはクライアントサイドでのみ動作し、入力したデータは送信されません。</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
